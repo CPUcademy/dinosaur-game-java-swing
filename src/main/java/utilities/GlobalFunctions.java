@@ -1,0 +1,36 @@
+package utilities;
+
+import javax.swing.*;
+import java.awt.*;
+
+public class GlobalFunctions {
+    public static Image backgroundImage;
+
+    public static void setFrameSettings(JFrame frame, JPanel panel, String size) {
+        backgroundImage = new ImageIcon("src/main/resources/forest.jpg").getImage();
+
+        frame.setTitle("Dinozaury");
+        Image iconImage = new ImageIcon("src/main/resources/dino.png").getImage();
+        frame.setIconImage(iconImage);
+
+        frame.setContentPane(panel);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setResizable(false);
+        panel.setLayout(null);
+        if(size.equals("game"))
+            frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
+        else {
+            frame.setSize(400, 400);
+            frame.setLocation(450, 150);
+        }
+
+        frame.setVisible(true);
+    }
+
+    public static Color getColor(Colors x) {
+        return switch(x) {
+            case Green -> new Color(0, 150, 0);
+            case DarkGreen -> new Color(0, 100, 0);
+        };
+    }
+}

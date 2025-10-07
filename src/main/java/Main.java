@@ -1,7 +1,7 @@
-import graphic.Frame;
+import menu.MenuFrame;
 
 public class Main {
     public static void main(String[] args) {
-        Frame frame = new Frame();
+        MenuFrame menuFrame = new MenuFrame();
     }
 }
