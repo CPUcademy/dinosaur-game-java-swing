@@ -1,6 +1,7 @@
 package menu;
 
 import components.RoundedButton;
+import game.GameFrame;
 import utilities.GlobalFunctions;
 
 import javax.swing.*;
@@ -13,16 +14,17 @@ public class MenuFrame extends JFrame {
 
         int buttonWidth = 120;
         int buttonHeight = 42;
-        RoundedButton roundedButton = new RoundedButton("Click Me", (getWidth() - buttonWidth) / 2, (getHeight() - buttonHeight) / 2);
+        RoundedButton roundedButton = new RoundedButton("Graj", (getWidth() - buttonWidth) / 2, (getHeight() - buttonHeight) / 2);
         roundedButton.setSize(buttonWidth, buttonHeight);
 
         roundedButton.addActionListener(e -> {
-            JOptionPane.showMessageDialog(this, "Button Clicked!");
+            dispose();
+            GameFrame gameFrame = new GameFrame();
+            // JOptionPane.showMessageDialog(this, "Button Clicked!");
         });
 
         panel.add(roundedButton);
         setContentPane(panel);
-
         this.setVisible(true);
     }
 }
