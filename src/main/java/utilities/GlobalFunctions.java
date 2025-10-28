@@ -9,7 +9,7 @@ public class GlobalFunctions {
     public static void setFrameSettings(JFrame frame, JPanel panel, String size) {
         backgroundImage = new ImageIcon("src/main/resources/forest.jpg").getImage();
 
-        frame.setTitle("Dinozaury");
+        frame.setTitle(Strings.DINOZAURY);
         Image iconImage = new ImageIcon("src/main/resources/dino.png").getImage();
         frame.setIconImage(iconImage);
 
@@ -20,7 +20,7 @@ public class GlobalFunctions {
         if(size.equals("game"))
             frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
         else {
-            frame.setSize(400, 400);
+            frame.setSize(500, 435);
             frame.setLocation(450, 150);
         }
 
@@ -31,6 +31,12 @@ public class GlobalFunctions {
         return switch(x) {
             case Green -> new Color(0, 150, 0);
             case DarkGreen -> new Color(0, 100, 0);
+            case Gray -> new Color(110, 110, 110);
+            case SlightlyTransparentWhite -> new Color(255, 255, 255, 200);
+            case FocusedEntryText -> new Color(220, 220, 220);
+            case NotFocusedEntryText -> new Color(240, 240, 240);
+            case White -> Color.WHITE;
+            case Black -> Color.BLACK;
         };
     }
 }

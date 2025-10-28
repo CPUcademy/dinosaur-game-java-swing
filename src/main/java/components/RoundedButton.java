@@ -10,8 +10,6 @@ import java.awt.event.MouseEvent;
 
 public class RoundedButton extends JButton {
     private boolean hovered;
-    private final int centerX;
-    private final int centerY;
 
     public RoundedButton(String label, int x, int y) {
         super(label);
@@ -20,11 +18,9 @@ public class RoundedButton extends JButton {
         setFocusPainted(false);
         setBorderPainted(false);
         this.setBackground(GlobalFunctions.getColor(Colors.Green));
-        this.setForeground(Color.WHITE);
+        this.setForeground(GlobalFunctions.getColor(Colors.White));
 
         hovered = false;
-        centerX = x + 100;
-        centerY = y + 25;
 
         addMouseListener(new MouseAdapter() {
             @Override
@@ -43,6 +39,7 @@ public class RoundedButton extends JButton {
 
     @Override
     protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
         g.setColor(hovered ? GlobalFunctions.getColor(Colors.DarkGreen) : getBackground());
         g.fillRoundRect(0, 0, getWidth(), getHeight(), 25, 25);
 
@@ -51,8 +48,6 @@ public class RoundedButton extends JButton {
         int x = (getWidth() - fm.stringWidth(getText())) / 2;
         int y = (getHeight() + fm.getHeight()) / 2 - fm.getDescent();
         g.drawString(getText(), x, y);
-
-        super.paintComponent(g);
     }
 
     @Override
