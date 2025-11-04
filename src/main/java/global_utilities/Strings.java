@@ -1,4 +1,4 @@
-package utilities;
+package global_utilities;
 
 public class Strings {
     public static final String DINOSAURS = "Dinozaury";

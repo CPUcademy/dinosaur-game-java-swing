@@ -1,6 +1,6 @@
 package menu;
 
-import utilities.GlobalFunctions;
+import global_utilities.GlobalFunctions;
 
 import javax.swing.*;
 import java.awt.*;

@@ -1,7 +1,7 @@
-import menu.MenuFrame;
+import game.GameFrame;
 
 public class Main {
     public static void main(String[] args) {
-        new MenuFrame();
+        new GameFrame(3);
     }
 }

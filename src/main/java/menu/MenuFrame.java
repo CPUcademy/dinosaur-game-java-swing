@@ -1,24 +1,24 @@
 package menu;
 
-import components.RoundedButton;
-import components.RoundedPanel;
-import components.RoundedTextField;
+import ui_components.RoundedButton;
+import ui_components.RoundedPanel;
+import ui_components.RoundedTextField;
 import game.GameFrame;
-import utilities.Colors;
-import utilities.Constants;
-import utilities.GlobalFunctions;
-import utilities.Strings;
+import global_utilities.Colors;
+import global_utilities.Constants;
+import global_utilities.GlobalFunctions;
+import global_utilities.Strings;
 
 import javax.swing.*;
 import java.awt.*;
 
 public class MenuFrame extends JFrame {
-    private RoundedTextField entryField;
+    private JTextField entryField;
 
     public MenuFrame() {
         MenuPanel panel = new MenuPanel();
         GlobalFunctions.setFrameSettings(this, panel, "menu");
-        RoundedPanel container = setUpContentContainer(panel, getWidth() - 90, getHeight() - 140);
+        JPanel container = setUpContentContainer(panel, getWidth() - 90, getHeight() - 140);
 
         setUpShortText(container, Strings.DINOSAURS, Constants.BIG_FONT_SIZE, 40, 0);
         setUpWrappedText(container, Strings.INFO,Constants.SMALL_FONT_SIZE, 70, 12);
@@ -30,8 +30,8 @@ public class MenuFrame extends JFrame {
         this.setVisible(true);
     }
 
-    private void setUpEntryField(RoundedPanel container) {
-        RoundedPanel entryFieldPanel = new RoundedPanel(15);
+    private void setUpEntryField(JPanel container) {
+        JPanel entryFieldPanel = new RoundedPanel(15);
         entryFieldPanel.setBackground(GlobalFunctions.getColor(Colors.SlightlyTransparentWhite));
         int containerWidth = container.getWidth() - 190;
         entryFieldPanel.setBounds((container.getWidth() - containerWidth) / 2, 175, containerWidth, 30);
@@ -47,7 +47,8 @@ public class MenuFrame extends JFrame {
     }
 
     private void setUpWrongFormattingIndicator() {
-        Timer timer = new Timer(50, e -> entryField.setForeground(GlobalFunctions.getColor((getSpeed() > 0 && getSpeed() <= 10) || entryField.getText().isEmpty() ? Colors.Black : Colors.Red)));
+        Timer timer = new Timer(50, e -> entryField.setForeground(GlobalFunctions.getColor((getSpeed() > Constants.MIN_SPEED && getSpeed() <= Constants.MAX_SPEED)
+                || entryField.getText().isEmpty() ? Colors.Black : Colors.Red)));
         timer.setRepeats(false);
         entryField.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -65,7 +66,7 @@ public class MenuFrame extends JFrame {
         return 11;
     }
 
-    private static void setUpShortText(RoundedPanel container, String text, int fontSize, int distanceFromTop, int paddingRight) {
+    private static void setUpShortText(JPanel container, String text, int fontSize, int distanceFromTop, int paddingRight) {
         JLabel titleLabel = new JLabel(text, SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, fontSize));
         titleLabel.setForeground(GlobalFunctions.getColor(Colors.White));
@@ -73,7 +74,7 @@ public class MenuFrame extends JFrame {
         container.add(titleLabel);
     }
 
-    private static void setUpWrappedText(RoundedPanel container, String text, int fontSize, int distanceFromTop, int paddingRight) {
+    private static void setUpWrappedText(JPanel container, String text, int fontSize, int distanceFromTop, int paddingRight) {
         JTextArea textArea = new JTextArea(text);
         textArea.setFont(new Font("Arial", Font.PLAIN, fontSize));
         textArea.setForeground(GlobalFunctions.getColor(Colors.White));
@@ -85,8 +86,8 @@ public class MenuFrame extends JFrame {
         container.add(textArea);
     }
 
-    private RoundedPanel setUpContentContainer(MenuPanel panel, int containerWidth, int containerHeight) {
-        RoundedPanel container = new RoundedPanel(25);
+    private JPanel setUpContentContainer(MenuPanel panel, int containerWidth, int containerHeight) {
+        JPanel container = new RoundedPanel(25);
         container.setBackground(GlobalFunctions.getColor(Colors.Gray));
         container.setBounds(((getWidth() - containerWidth) / 2) - 7, ((getHeight() - containerHeight) / 2) - 17, containerWidth, containerHeight);
         container.setLayout(null);
@@ -94,17 +95,17 @@ public class MenuFrame extends JFrame {
         return container;
     }
 
-    private void setUpPlayButton(RoundedPanel container) {
-        RoundedButton roundedButton = new RoundedButton(Strings.PLAY, 0, 0);
+    private void setUpPlayButton(JPanel container) {
+        JButton roundedButton = new RoundedButton(Strings.PLAY, 0, 0);
         roundedButton.setSize(120, 40);
         int buttonX = (container.getWidth() - roundedButton.getWidth()) / 2;
         int buttonY = container.getHeight() - roundedButton.getHeight() - 20;
         roundedButton.setLocation(buttonX, buttonY);
 
         roundedButton.addActionListener(e -> {
-            if(getSpeed() > 0 && getSpeed() <= 10) {
+            if(getSpeed() > Constants.MIN_SPEED && getSpeed() <= Constants.MAX_SPEED) {
                 dispose();
-                new GameFrame();
+                new GameFrame(getSpeed());
             }
         });
         container.add(roundedButton);

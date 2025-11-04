@@ -1,4 +1,4 @@
-package utilities;
+package global_utilities;
 
 import javax.swing.*;
 import java.awt.*;
@@ -17,13 +17,8 @@ public class GlobalFunctions {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
         panel.setLayout(null);
-        if(size.equals("game"))
-            frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
-        else {
-            frame.setSize(500, 435);
-            frame.setLocation(450, 150);
-        }
-
+        frame.setSize(size.equals("game") ? Constants.GAME_WINDOW_WIDTH : Constants.MENU_WINDOW_WIDTH, size.equals("game") ? Constants.GAME_WINDOW_HEIGHT : Constants.MENU_WINDOW_HEIGHT);
+        frame.setLocation(size.equals("game") ? Constants.GAME_WINDOW_LOCATION_X : Constants.MENU_WINDOW_LOCATION_X, size.equals("game") ? Constants.GAME_WINDOW_LOCATION_Y : Constants.MENU_WINDOW_LOCATION_Y);
         frame.setVisible(true);
     }
 

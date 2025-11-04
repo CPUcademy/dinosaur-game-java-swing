@@ -1,7 +1,7 @@
-package components;
+package ui_components;
 
-import utilities.Colors;
-import utilities.GlobalFunctions;
+import global_utilities.Colors;
+import global_utilities.GlobalFunctions;
 
 import javax.swing.*;
 import java.awt.*;

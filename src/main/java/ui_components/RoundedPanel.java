@@ -1,4 +1,4 @@
-package components;
+package ui_components;
 
 import javax.swing.*;
 import java.awt.*;
