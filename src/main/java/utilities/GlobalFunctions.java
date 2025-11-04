@@ -9,7 +9,7 @@ public class GlobalFunctions {
     public static void setFrameSettings(JFrame frame, JPanel panel, String size) {
         backgroundImage = new ImageIcon("src/main/resources/forest.jpg").getImage();
 
-        frame.setTitle(Strings.DINOZAURY);
+        frame.setTitle(Strings.DINOSAURS);
         Image iconImage = new ImageIcon("src/main/resources/dino.png").getImage();
         frame.setIconImage(iconImage);
 
@@ -27,6 +27,17 @@ public class GlobalFunctions {
         frame.setVisible(true);
     }
 
+    public static boolean isAllDigits(String str) {
+        if (str == null || str.isEmpty())
+            return false;
+        try {
+            Integer.parseInt(str);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
     public static Color getColor(Colors x) {
         return switch(x) {
             case Green -> new Color(0, 150, 0);
@@ -37,6 +48,7 @@ public class GlobalFunctions {
             case NotFocusedEntryText -> new Color(240, 240, 240);
             case White -> Color.WHITE;
             case Black -> Color.BLACK;
+            case Red -> Color.RED;
         };
     }
 }

@@ -19,7 +19,6 @@ public class RoundedButton extends JButton {
         setBorderPainted(false);
         this.setBackground(GlobalFunctions.getColor(Colors.Green));
         this.setForeground(GlobalFunctions.getColor(Colors.White));
-
         hovered = false;
 
         addMouseListener(new MouseAdapter() {
