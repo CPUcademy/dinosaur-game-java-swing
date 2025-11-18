@@ -1,7 +1,28 @@
 package game.spirits;
 
-public class Trex {
-    public Trex() {
+import global_utilities.Constants;
 
+import javax.swing.*;
+import java.util.Random;
+
+public class Trex extends Spirit {
+    private int dx;
+    private int dy;
+
+    public Trex(int x, int y, int speed) {
+        SpiritFunctions.setUpSpirit(x, y, speed, "src/main/resources/trex.png", this);
+        Random rand = new Random();
+        dx = rand.nextBoolean() ? speed : -speed;
+        dy = rand.nextBoolean() ? speed : -speed;
     }
+
+    public void move() {
+        setX(getX() + dx);
+        setY(getY() + dy);
+        if (getX() <= 0 || getX() >= Constants.GAME_WINDOW_WIDTH - Constants.GAME_WINDOW_MARGIN_WIDTH) dx = -dx;
+        if (getY() <= 0 || getY() >= Constants.GAME_WINDOW_HEIGHT - Constants.GAME_WINDOW_MARGIN_HEIGHT) dy = -dy;
+    }
+
+    @Override
+    protected void setupImage(String path) { this.image = new ImageIcon(path); }
 }

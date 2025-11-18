@@ -6,8 +6,7 @@ import javax.swing.*;
 import java.awt.*;
 
 public class MenuPanel extends JPanel {
-    public MenuPanel() {
-    }
+    public MenuPanel() {}
 
     @Override
     protected void paintComponent(Graphics g) {

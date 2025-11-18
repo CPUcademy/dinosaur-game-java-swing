@@ -5,8 +5,8 @@ import global_utilities.Constants;
 import javax.swing.*;
 import java.awt.*;
 
-public class SpiritUtilities {
-    public static void setUpSpirit(int x, int y, int speed, String path, Spirit instance) {
+class SpiritFunctions {
+    protected static void setUpSpirit(int x, int y, int speed, String path, Spirit instance) {
         instance.setX(x);
         instance.setY(y);
         instance.setSpeed(speed);

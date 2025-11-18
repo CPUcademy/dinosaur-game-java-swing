@@ -15,4 +15,8 @@ public class Constants {
     public static final int MIN_SPEED = 0;
     public static final int MAX_SPEED = 10;
     public static final int SPIRIT_WIDTH_AND_HEIGHT = 35;
+    public static final int GAME_WINDOW_MARGIN_WIDTH = 47;
+    public static final int GAME_WINDOW_MARGIN_HEIGHT = 75;
+    public static final int GAME_WINDOW_MARGIN_WIDTH_2 = -5;
+    public static final int GAME_WINDOW_MARGIN_HEIGHT_2 = 0;
 }

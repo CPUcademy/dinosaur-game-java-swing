@@ -41,7 +41,6 @@ public class RoundedButton extends JButton {
         super.paintComponent(g);
         g.setColor(hovered ? GlobalFunctions.getColor(Colors.DarkGreen) : getBackground());
         g.fillRoundRect(0, 0, getWidth(), getHeight(), 25, 25);
-
         g.setColor(getForeground());
         FontMetrics fm = g.getFontMetrics();
         int x = (getWidth() - fm.stringWidth(getText())) / 2;

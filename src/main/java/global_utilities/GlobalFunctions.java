@@ -22,17 +22,6 @@ public class GlobalFunctions {
         frame.setVisible(true);
     }
 
-    public static boolean isAllDigits(String str) {
-        if (str == null || str.isEmpty())
-            return false;
-        try {
-            Integer.parseInt(str);
-            return true;
-        } catch (NumberFormatException e) {
-            return false;
-        }
-    }
-
     public static Color getColor(Colors x) {
         return switch(x) {
             case Green -> new Color(0, 150, 0);
