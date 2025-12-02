@@ -16,6 +16,15 @@ public class Trex extends Spirit {
         dy = rand.nextBoolean() ? speed : -speed;
     }
 
+    // Metoda klonująca do tworzenia nowej instancji - Prototype
+    @Override
+    public Trex clone() {
+        Trex clonedTrex = new Trex(getX(), getY(), getSpeed());
+        clonedTrex.dx = this.dx;
+        clonedTrex.dy = this.dy;
+        return clonedTrex;
+    }
+
     public void move() {
         setX(getX() + dx);
         setY(getY() + dy);
@@ -24,5 +33,7 @@ public class Trex extends Spirit {
     }
 
     @Override
-    protected void setupImage(String path) { this.image = new ImageIcon(path); }
+    protected void setupImage(String path) {
+        this.image = new ImageIcon(path);
+    }
 }

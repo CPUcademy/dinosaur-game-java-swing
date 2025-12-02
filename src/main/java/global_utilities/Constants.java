@@ -1,6 +1,7 @@
 package global_utilities;
 
 public class Constants {
+    private Constants() {} // zablokowanie tworzenia instancji
     public static final int BIG_FONT_SIZE = 24;
     public static final int SMALL_FONT_SIZE = 12;
     public static final int GAME_WINDOW_WIDTH = 1080;

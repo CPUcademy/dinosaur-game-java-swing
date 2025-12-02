@@ -11,7 +11,7 @@ public class GameFrame extends JFrame {
 
     public GameFrame(int speed) {
         gameFrameOpened = true;
-        Dinosaur dino = new Dinosaur(Constants.DINO_START_X_AND_Y, Constants.DINO_START_X_AND_Y, 5);
+        Dinosaur dino = Dinosaur.getInstance(Constants.DINO_START_X_AND_Y, Constants.DINO_START_X_AND_Y, 5);
         gamePanel = new GamePanel(dino, speed);
         GlobalFunctions.setFrameSettings(this, gamePanel, "game");
         Timer timer = new Timer(10, e -> { if (gameFrameOpened) gamePanel.update(); });

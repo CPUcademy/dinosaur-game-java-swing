@@ -1,27 +1,17 @@
 package menu;
 
-import ui_components.RoundedButton;
 import ui_components.RoundedPanel;
 import ui_components.RoundedTextField;
-import game.GameFrame;
 import global_utilities.Colors;
 import global_utilities.Constants;
 import global_utilities.GlobalFunctions;
-import global_utilities.Strings;
 
 import javax.swing.*;
 import java.awt.*;
 
 @SuppressWarnings("SameParameterValue")
 class MenuFunctions {
-    protected static JPanel setUpContentContainer(MenuPanel panel, int containerWidth, int containerHeight, JFrame frame) {
-        JPanel container = new RoundedPanel(25);
-        container.setBackground(GlobalFunctions.getColor(Colors.Gray));
-        container.setBounds(((frame.getWidth() - containerWidth) / 2) - 7, ((frame.getHeight() - containerHeight) / 2) - 17, containerWidth, containerHeight);
-        container.setLayout(null);
-        panel.add(container);
-        return container;
-    }
+    private MenuFunctions() {} // zablokowanie tworzenia instancji
 
     private static boolean isAllDigits(String str) {
         if (str == null || str.isEmpty())
@@ -29,9 +19,7 @@ class MenuFunctions {
         try {
             Integer.parseInt(str);
             return true;
-        } catch (NumberFormatException e) {
-            return false;
-        }
+        } catch (NumberFormatException e) { return false; }
     }
 
     protected static void setUpShortText(JPanel container, String text, int fontSize, int distanceFromTop, int paddingRight) {
@@ -40,18 +28,6 @@ class MenuFunctions {
         titleLabel.setForeground(GlobalFunctions.getColor(Colors.White));
         titleLabel.setBounds(paddingRight, 13, container.getWidth(), distanceFromTop);
         container.add(titleLabel);
-    }
-
-    protected static void setUpWrappedText(JPanel container, String text, int fontSize, int distanceFromTop, int paddingRight) {
-        JTextArea textArea = new JTextArea(text);
-        textArea.setFont(new Font("Arial", Font.PLAIN, fontSize));
-        textArea.setForeground(GlobalFunctions.getColor(Colors.White));
-        textArea.setOpaque(false);
-        textArea.setEditable(false);
-        textArea.setLineWrap(true);
-        textArea.setWrapStyleWord(true);
-        textArea.setBounds(paddingRight, distanceFromTop, container.getWidth() - paddingRight - 6, 100);
-        container.add(textArea);
     }
 
     protected static JTextField setUpEntryField(JPanel container) {
@@ -83,29 +59,12 @@ class MenuFunctions {
         });
     }
 
-    private static int getSpeed(JTextField entryField) {
+    static int getSpeed(JTextField entryField) {
         if (entryField != null) {
             String input = entryField.getText();
             if (isAllDigits(input))
                 return Integer.parseInt(input);
         }
         return 11;
-    }
-
-    protected static void setUpPlayButton(JPanel container, JTextField entryField, JFrame frame) {
-        JButton roundedButton = new RoundedButton(Strings.PLAY, 0, 0);
-        roundedButton.setSize(120, 40);
-        int buttonX = (container.getWidth() - roundedButton.getWidth()) / 2;
-        int buttonY = container.getHeight() - roundedButton.getHeight() - 20;
-        roundedButton.setLocation(buttonX, buttonY);
-
-        roundedButton.addActionListener(e -> {
-            int speed = getSpeed(entryField);
-            if (speed > Constants.MIN_SPEED && speed <= Constants.MAX_SPEED) {
-                frame.dispose();
-                new GameFrame(speed);
-            }
-        });
-        container.add(roundedButton);
     }
 }

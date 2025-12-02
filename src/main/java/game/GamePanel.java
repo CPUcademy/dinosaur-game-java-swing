@@ -1,5 +1,8 @@
 package game;
 
+import game.spirits.factories.SpiritFactory;
+import game.spirits.factories.TrexFactory;
+import global_utilities.Colors;
 import global_utilities.Constants;
 import global_utilities.GlobalFunctions;
 
@@ -16,7 +19,6 @@ import game.spirits.Trex;
 import global_utilities.Strings;
 import menu.MenuFrame;
 import ui_components.RoundedButton;
-import ui_components.RoundedPanel;
 
 import static game.GameFunctions.*;
 
@@ -27,11 +29,14 @@ public class GamePanel extends JPanel {
     private final Random rand = new Random();
     private final int speed;
     private int score = 0;
-    private Timer spawnTimer;
+    private final Timer spawnTimer;
 
     public GamePanel(Dinosaur dinosaur, int speed) {
         this.dino = dinosaur;
         this.speed = speed;
+
+        Trex prototypeTrex = new Trex(0, 0, speed); // inicjalizacja prototypu (współrzędne nie mają znaczenia - zostaną ustawione później)
+        SpiritFactory factory = new TrexFactory(prototypeTrex); // inicjalizacja fabryki
 
         setPreferredSize(new Dimension(Constants.GAME_WINDOW_WIDTH, Constants.GAME_WINDOW_HEIGHT));
         setFocusable(true);
@@ -48,18 +53,19 @@ public class GamePanel extends JPanel {
             }
         });
 
-        spawnTimer = new Timer(3000, e -> spawnTrex());
+        spawnTimer = new Timer(3000, e -> spawnTrex(factory));
         spawnTimer.start();
     }
 
-    private void spawnTrex() {
+    private void spawnTrex(SpiritFactory factory) {
         int x, y;
         do {
             x = rand.nextInt(Constants.GAME_WINDOW_WIDTH - Constants.GAME_WINDOW_MARGIN_WIDTH);
             y = rand.nextInt(Constants.GAME_WINDOW_HEIGHT - Constants.GAME_WINDOW_MARGIN_HEIGHT);
         } while (Math.abs(x - dino.getX()) < 50 && Math.abs(y - dino.getY()) < 50);
 
-        trexes.add(new Trex(x, y, speed));
+        Trex newTrex = (Trex) factory.createSpirit(x, y, speed); // użycie createSpirit() - metoda z fabryki, która klonuje prototyp Trexa
+        trexes.add(newTrex);
         score++;
     }
 
@@ -71,11 +77,11 @@ public class GamePanel extends JPanel {
         for (Trex trex : trexes)
             g.drawImage(trex.getImage().getImage(), trex.getX(), trex.getY(), this);
 
-        g.setColor(Color.BLACK);
+        g.setColor(GlobalFunctions.getColor(Colors.White));
         g.setFont(new Font("Arial", Font.BOLD, 20));
         String scoreText = Strings.POINTS + score;
         int textWidth = g.getFontMetrics().stringWidth(scoreText);
-        g.drawString(scoreText, getWidth() - textWidth - 10, 20);
+        g.drawString(scoreText, getWidth() - textWidth - 10, 30);
     }
 
     public void update() {
@@ -104,9 +110,9 @@ public class GamePanel extends JPanel {
     private void endGame() {
         resetValues(spawnTimer, pressedKeys, trexes);
 
-        RoundedPanel panel = setupGameOverPanel();
-        JLabel label = setupGameOverText(score);
-        RoundedButton restartButton = setupRestartButton();
+        JPanel panel = GlobalFunctions.setupContainer();
+        JLabel label = GlobalFunctions.setupText(score);
+        RoundedButton restartButton = GlobalFunctions.setupButton();
         setupGameOverPanelValues(panel, label, restartButton);
         JDialog dialog = setupGameOverDialog(panel, this);
 
@@ -119,12 +125,10 @@ public class GamePanel extends JPanel {
         dialog.setVisible(true);
     }
 
+    @SuppressWarnings("rawtypes")
     private static void resetValues(Timer spawnTimer, Set pressedKeys, List trexes) {
         GameFrame.gameFrameOpened = false;
-        if (spawnTimer != null) {
-            spawnTimer.stop();
-            spawnTimer = null;
-        }
+        if (spawnTimer != null) spawnTimer.stop();
         pressedKeys.clear();
         trexes.clear();
     }

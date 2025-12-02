@@ -27,7 +27,6 @@ public class RoundedButton extends JButton {
                 hovered = true;
                 repaint();
             }
-
             @Override
             public void mouseExited(MouseEvent e) {
                 hovered = false;
@@ -52,7 +51,6 @@ public class RoundedButton extends JButton {
     public void setBackground(Color color) {
         super.setBackground(color);
     }
-
     @Override
     public void setForeground(Color color) {
         super.setForeground(color);

@@ -23,7 +23,6 @@ public class RoundedTextField extends JTextField {
                 focused = true;
                 repaint();
             }
-
             @Override
             public void focusLost(FocusEvent e) {
                 focused = false;
@@ -45,7 +44,6 @@ public class RoundedTextField extends JTextField {
     public void setBackground(Color color) {
         super.setBackground(color);
     }
-
     @Override
     public void setForeground(Color color) {
         super.setForeground(color);
