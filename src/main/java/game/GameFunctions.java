@@ -18,11 +18,12 @@ class GameFunctions {
         return dialog;
     }
 
-    protected static void setupGameOverPanelValues(JPanel panel, JLabel label, RoundedButton restartButton) {
+    protected static void setupGameOverPanelValues(JPanel panel, JLabel label, RoundedButton restartButton, RoundedButton displayLeaderboardButton) {
         panel.add(Box.createVerticalStrut(20));
         panel.add(label);
         panel.add(Box.createVerticalStrut(40));
         panel.add(restartButton);
         panel.add(Box.createVerticalGlue());
+        panel.add(displayLeaderboardButton);
     }
 }

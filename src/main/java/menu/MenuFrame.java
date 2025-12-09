@@ -1,14 +1,11 @@
 package menu;
 
-import game.GameFrame;
 import global_utilities.Constants;
 import global_utilities.GlobalFunctions;
 import global_utilities.Strings;
 import ui_components.RoundedButton;
 
 import javax.swing.*;
-
-import static menu.MenuFunctions.getSpeed;
 
 public class MenuFrame extends JFrame {
     public MenuFrame() {
@@ -22,14 +19,7 @@ public class MenuFrame extends JFrame {
 
         JTextField entryField = MenuFunctions.setUpEntryField(container);
         MenuFunctions.setUpWrongFormattingIndicator(entryField);
-        RoundedButton roundedButton = GlobalFunctions.setupButton(container);
-        roundedButton.addActionListener(e -> {
-            int speed = getSpeed(entryField);
-            if (speed > Constants.MIN_SPEED && speed <= Constants.MAX_SPEED) {
-                this.dispose();
-                new GameFrame(speed);
-            }
-        });
+        RoundedButton roundedButton = MenuFunctions.setupRoundedButton(this, container, entryField);
         container.add(roundedButton);
         setContentPane(panel);
         this.setVisible(true);

@@ -1,5 +1,7 @@
 package menu;
 
+import game.GameFrame;
+import ui_components.RoundedButton;
 import ui_components.RoundedPanel;
 import ui_components.RoundedTextField;
 import global_utilities.Colors;
@@ -44,6 +46,18 @@ class MenuFunctions {
         entryFieldPanel.add(entryField, BorderLayout.CENTER);
         container.add(entryFieldPanel);
         return entryField;
+    }
+
+    protected static RoundedButton setupRoundedButton(MenuFrame m, JPanel container, JTextField entryField) {
+        RoundedButton roundedButton = GlobalFunctions.setupButton(container);
+        roundedButton.addActionListener(e -> {
+            int speed = getSpeed(entryField);
+            if (speed > Constants.MIN_SPEED && speed <= Constants.MAX_SPEED) {
+                m.dispose();
+                new GameFrame(speed);
+            }
+        });
+        return roundedButton;
     }
 
     protected static void setUpWrongFormattingIndicator(JTextField entryField) {

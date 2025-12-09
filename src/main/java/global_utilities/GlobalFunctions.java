@@ -56,8 +56,8 @@ public class GlobalFunctions {
         return panel;
     }
 
-    public static RoundedButton setupButton() {
-        RoundedButton roundedButton = new RoundedButton(Strings.RESTART, 15, 0);
+    public static RoundedButton setupButton(String text, int x, int y) {
+        RoundedButton roundedButton = new RoundedButton(text, x, y);
         roundedButton.setSize(120, 40);
         roundedButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         return roundedButton;

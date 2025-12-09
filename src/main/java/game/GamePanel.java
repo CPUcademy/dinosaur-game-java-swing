@@ -17,13 +17,17 @@ import java.util.List;
 import game.spirits.Dinosaur;
 import game.spirits.Trex;
 import global_utilities.Strings;
+import leaderboard.Leaderboard;
+import leaderboard.LeaderboardDialog;
 import menu.MenuFrame;
 import ui_components.RoundedButton;
+import ui_components.RoundedPanel;
 
 import static game.GameFunctions.*;
 
 public class GamePanel extends JPanel {
     private final Dinosaur dino;
+    private final Leaderboard leaderboard;
     private final Set<Integer> pressedKeys = new HashSet<>();
     private final List<Trex> trexes = new ArrayList<>();
     private final Random rand = new Random();
@@ -31,9 +35,10 @@ public class GamePanel extends JPanel {
     private int score = 0;
     private final Timer spawnTimer;
 
-    public GamePanel(Dinosaur dinosaur, int speed) {
+    public GamePanel(Dinosaur dinosaur, int speed, Leaderboard leaderboard) {
         this.dino = dinosaur;
         this.speed = speed;
+        this.leaderboard = leaderboard;
 
         Trex prototypeTrex = new Trex(0, 0, speed); // inicjalizacja prototypu (współrzędne nie mają znaczenia - zostaną ustawione później)
         SpiritFactory factory = new TrexFactory(prototypeTrex); // inicjalizacja fabryki
@@ -55,6 +60,10 @@ public class GamePanel extends JPanel {
 
         spawnTimer = new Timer(3000, e -> spawnTrex(factory));
         spawnTimer.start();
+    }
+
+    public Leaderboard getLeaderboard() {
+        return leaderboard;
     }
 
     private void spawnTrex(SpiritFactory factory) {
@@ -109,21 +118,59 @@ public class GamePanel extends JPanel {
 
     private void endGame() {
         resetValues(spawnTimer, pressedKeys, trexes);
-
         JPanel panel = GlobalFunctions.setupContainer();
         JLabel label = GlobalFunctions.setupText(score);
-        RoundedButton restartButton = GlobalFunctions.setupButton();
-        setupGameOverPanelValues(panel, label, restartButton);
+
+        // Create rounded buttons
+        RoundedButton restartButton = GlobalFunctions.setupButton(Strings.RESTART, 15, 0);
+        RoundedButton displayLeaderboardButton = GlobalFunctions.setupButton("Display Leaderboard", 15, 50);
+
+        // Using a new rounded panel to organize buttons vertically
+        JPanel buttonPanel = new RoundedPanel(15);
+        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS));
+        buttonPanel.add(restartButton);
+        buttonPanel.add(Box.createVerticalStrut(20)); // Add space between buttons
+        buttonPanel.add(displayLeaderboardButton);
+
+        // Set up the game over panel with the label and button panel
+        setupGameOverPanelValues(panel, label, buttonPanel);
         JDialog dialog = setupGameOverDialog(panel, this);
 
+        // Button actions
         restartButton.addActionListener(e -> {
             dialog.dispose();
             JFrame frame = (JFrame) SwingUtilities.getWindowAncestor(this);
             frame.dispose();
-            SwingUtilities.invokeLater(MenuFrame::new);
+            SwingUtilities.invokeLater(MenuFrame::new); // Restart the game
         });
+
+        displayLeaderboardButton.addActionListener(e -> {
+            dialog.dispose();
+            JFrame frame = (JFrame) SwingUtilities.getWindowAncestor(this);
+            frame.dispose();
+            showLeaderboardDialog(score);
+        });
+
         dialog.setVisible(true);
     }
+
+    // Adjust the method to take the GamePanel or a relevant component
+    public void showLeaderboardDialog(int finalScore) {
+        LeaderboardDialog leaderboardDialog = new LeaderboardDialog(this, leaderboard, speed, finalScore); // Pass 'this' for the component
+        leaderboardDialog.setVisible(true); // Display the dialog
+    }
+
+
+
+    // Adjusted method to handle button layout
+    protected static void setupGameOverPanelValues(JPanel panel, JLabel label, JPanel buttonPanel) {
+        panel.add(Box.createVerticalStrut(20));
+        panel.add(label);
+        panel.add(Box.createVerticalStrut(40));
+        panel.add(buttonPanel); // Add the button panel
+        panel.add(Box.createVerticalGlue());
+    }
+
 
     @SuppressWarnings("rawtypes")
     private static void resetValues(Timer spawnTimer, Set pressedKeys, List trexes) {
