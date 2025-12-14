@@ -1,6 +1,4 @@
 package game.spirits.factories;
-
-
 import game.spirits.Spirit;
 
 public abstract class SpiritFactory {

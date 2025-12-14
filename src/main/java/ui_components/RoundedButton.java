@@ -48,11 +48,7 @@ public class RoundedButton extends JButton {
     }
 
     @Override
-    public void setBackground(Color color) {
-        super.setBackground(color);
-    }
+    public void setBackground(Color color) { super.setBackground(color); }
     @Override
-    public void setForeground(Color color) {
-        super.setForeground(color);
-    }
+    public void setForeground(Color color) { super.setForeground(color); }
 }

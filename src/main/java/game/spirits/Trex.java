@@ -9,8 +9,12 @@ public class Trex extends Spirit {
     private int dx;
     private int dy;
 
+    public Trex() {
+        this(0, 0, 5);
+    }
+
     public Trex(int x, int y, int speed) {
-        SpiritFunctions.setUpSpirit(x, y, speed, "src/main/resources/trex.png", this);
+        setUpSpirit(x, y, speed, "src/main/resources/trex.png");
         Random rand = new Random();
         dx = rand.nextBoolean() ? speed : -speed;
         dy = rand.nextBoolean() ? speed : -speed;

@@ -41,11 +41,7 @@ public class RoundedTextField extends JTextField {
     }
 
     @Override
-    public void setBackground(Color color) {
-        super.setBackground(color);
-    }
+    public void setBackground(Color color) { super.setBackground(color); }
     @Override
-    public void setForeground(Color color) {
-        super.setForeground(color);
-    }
+    public void setForeground(Color color) { super.setForeground(color); }
 }

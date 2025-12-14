@@ -21,9 +21,6 @@ import leaderboard.Leaderboard;
 import leaderboard.LeaderboardDialog;
 import menu.MenuFrame;
 import ui_components.RoundedButton;
-import ui_components.RoundedPanel;
-
-import static game.GameFunctions.*;
 
 public class GamePanel extends JPanel {
     private final Dinosaur dino;
@@ -40,7 +37,7 @@ public class GamePanel extends JPanel {
         this.speed = speed;
         this.leaderboard = leaderboard;
 
-        Trex prototypeTrex = new Trex(0, 0, speed); // inicjalizacja prototypu (współrzędne nie mają znaczenia - zostaną ustawione później)
+        Trex prototypeTrex = new Trex(); // inicjalizacja prototypu
         SpiritFactory factory = new TrexFactory(prototypeTrex); // inicjalizacja fabryki
 
         setPreferredSize(new Dimension(Constants.GAME_WINDOW_WIDTH, Constants.GAME_WINDOW_HEIGHT));
@@ -60,10 +57,6 @@ public class GamePanel extends JPanel {
 
         spawnTimer = new Timer(3000, e -> spawnTrex(factory));
         spawnTimer.start();
-    }
-
-    public Leaderboard getLeaderboard() {
-        return leaderboard;
     }
 
     private void spawnTrex(SpiritFactory factory) {
@@ -120,23 +113,20 @@ public class GamePanel extends JPanel {
         resetValues(spawnTimer, pressedKeys, trexes);
         JPanel panel = GlobalFunctions.setupContainer();
         JLabel label = GlobalFunctions.setupText(score);
+        JDialog dialog = setupGameOverWidgets(panel, label);
+        dialog.setVisible(true);
+    }
 
-        // Create rounded buttons
-        RoundedButton restartButton = GlobalFunctions.setupButton(Strings.RESTART, 15, 0);
-        RoundedButton displayLeaderboardButton = GlobalFunctions.setupButton("Display Leaderboard", 15, 50);
-
-        // Using a new rounded panel to organize buttons vertically
-        JPanel buttonPanel = new RoundedPanel(15);
-        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS));
+    private JDialog setupGameOverWidgets(JPanel panel, JLabel label) {
+        RoundedButton restartButton = GlobalFunctions.setupButton(Strings.RETURN_TO_MENU, 15, 0);
+        RoundedButton displayLeaderboardButton = GlobalFunctions.setupButton(Strings.DISPLAY_LEADERBOARD, 15, 50);
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setBackground(GlobalFunctions.getColor(Colors.Gray));
         buttonPanel.add(restartButton);
-        buttonPanel.add(Box.createVerticalStrut(20)); // Add space between buttons
         buttonPanel.add(displayLeaderboardButton);
-
-        // Set up the game over panel with the label and button panel
         setupGameOverPanelValues(panel, label, buttonPanel);
         JDialog dialog = setupGameOverDialog(panel, this);
 
-        // Button actions
         restartButton.addActionListener(e -> {
             dialog.dispose();
             JFrame frame = (JFrame) SwingUtilities.getWindowAncestor(this);
@@ -150,27 +140,30 @@ public class GamePanel extends JPanel {
             frame.dispose();
             showLeaderboardDialog(score);
         });
-
-        dialog.setVisible(true);
+        return dialog;
     }
 
-    // Adjust the method to take the GamePanel or a relevant component
     public void showLeaderboardDialog(int finalScore) {
-        LeaderboardDialog leaderboardDialog = new LeaderboardDialog(this, leaderboard, speed, finalScore); // Pass 'this' for the component
-        leaderboardDialog.setVisible(true); // Display the dialog
+        LeaderboardDialog leaderboardDialog = new LeaderboardDialog(leaderboard, speed, finalScore); // Pass 'this' for the component
+        leaderboardDialog.setVisible(true);
     }
 
+    private static JDialog setupGameOverDialog(JPanel panel, GamePanel gamePanel) {
+        JDialog dialog = new JDialog((Frame) SwingUtilities.getWindowAncestor(gamePanel), Strings.GAME_OVER, true);
+        dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+        dialog.getContentPane().add(panel);
+        dialog.setSize(300, 220);
+        dialog.setLocationRelativeTo(gamePanel);
+        return dialog;
+    }
 
-
-    // Adjusted method to handle button layout
     protected static void setupGameOverPanelValues(JPanel panel, JLabel label, JPanel buttonPanel) {
         panel.add(Box.createVerticalStrut(20));
         panel.add(label);
         panel.add(Box.createVerticalStrut(40));
-        panel.add(buttonPanel); // Add the button panel
+        panel.add(buttonPanel);
         panel.add(Box.createVerticalGlue());
     }
-
 
     @SuppressWarnings("rawtypes")
     private static void resetValues(Timer spawnTimer, Set pressedKeys, List trexes) {

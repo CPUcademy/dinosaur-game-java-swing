@@ -1,6 +1,7 @@
 package global_utilities;
 
 import leaderboard.Leaderboard;
+import leaderboard.ScoreEntry;
 
 import java.io.*;
 
@@ -9,28 +10,28 @@ import static leaderboard.Leaderboard.scores;
 public class Files {
     public static void saveScores(String filename) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filename))) {
-            for (Leaderboard.ScoreEntry entry : scores) {
-                writer.write(entry.getName() + "," + entry.getScore());
+            for (ScoreEntry entry : scores) {
+                writer.write(entry.name() + "," + entry.score() + "," + entry.speed());
                 writer.newLine();
             }
-        } catch (IOException e) {
-            e.printStackTrace(); // Handle exceptions as needed
-        }
+        } catch (IOException ignored) {}
     }
 
     public static void loadScores(Leaderboard leaderboard, String filename) {
-        try (BufferedReader reader = new BufferedReader(new FileReader(filename))) {
+        File file = new File(filename);
+        if (!file.exists()) return;
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split(",");
-                if (parts.length == 2) {
+                if (parts.length == 3) {
                     String name = parts[0];
                     int score = Integer.parseInt(parts[1]);
-                    leaderboard.addScore(name, score); // Call your method to add score
+                    int speed = Integer.parseInt(parts[2]);
+                    leaderboard.addScore(name, score, speed);
                 }
             }
-        } catch (IOException e) {
-            e.printStackTrace(); // Handle exceptions as needed
-        }
+        } catch (IOException | NumberFormatException ignored) {}
     }
 }

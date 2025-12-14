@@ -1,48 +1,26 @@
 package leaderboard;
 
+import leaderboard.strategies.ScoreStrategy;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
+@SuppressWarnings("ClassCanBeRecord")
 public class Leaderboard {
     public static List<ScoreEntry> scores;
-    private final ScoreStrategy scoreStrategy;
+    public final ScoreStrategy scoreStrategy;
 
     public Leaderboard(ScoreStrategy scoreStrategy) {
         scores = new ArrayList<>();
         this.scoreStrategy = scoreStrategy;
     }
 
-    public void addScore(String name, int score) {
-        ScoreEntry entry = new ScoreEntry(name, score);
+    public void addScore(String name, int score, int speed) {
+        ScoreEntry entry = new ScoreEntry(name, score, speed);
         scores.add(entry);
-        scoreStrategy.displayScores(this); // Call to display or sort scores
+        scoreStrategy.displayScores(this);
     }
 
-    public void sortScores(Comparator<ScoreEntry> comparator) {
-        Collections.sort(scores, comparator);
-    }
-
-    public List<ScoreEntry> getScores() {
-        return scores;
-    }
-
-    public static class ScoreEntry {
-        private final String name;
-        private final int score;
-
-        public ScoreEntry(String name, int score) {
-            this.name = name;
-            this.score = score;
-        }
-
-        public String getName() {
-            return name;
-        }
-
-        public int getScore() {
-            return score;
-        }
-    }
+    public void sortScores(Comparator<ScoreEntry> comparator) { scores.sort(comparator); }
+    public List<ScoreEntry> getScores() { return scores; }
 }
