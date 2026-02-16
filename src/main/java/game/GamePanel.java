@@ -66,7 +66,7 @@ public class GamePanel extends JPanel {
             y = rand.nextInt(Constants.GAME_WINDOW_HEIGHT - Constants.GAME_WINDOW_MARGIN_HEIGHT);
         } while (Math.abs(x - dino.getX()) < 50 && Math.abs(y - dino.getY()) < 50);
 
-        Trex newTrex = (Trex) factory.createSpirit(x, y, speed); // użycie createSpirit() - metoda z fabryki, która klonuje prototyp Trexa
+        Trex newTrex = (Trex) factory.createSpirit(x, y, speed); // using createSpirit() - a method from the factory that clones the Trex prototype
         trexes.add(newTrex);
         score++;
     }
@@ -131,7 +131,7 @@ public class GamePanel extends JPanel {
             dialog.dispose();
             JFrame frame = (JFrame) SwingUtilities.getWindowAncestor(this);
             frame.dispose();
-            SwingUtilities.invokeLater(MenuFrame::new); // Restart the game
+            SwingUtilities.invokeLater(MenuFrame::new); // restarting the game
         });
 
         displayLeaderboardButton.addActionListener(e -> {
@@ -144,7 +144,7 @@ public class GamePanel extends JPanel {
     }
 
     public void showLeaderboardDialog(int finalScore) {
-        LeaderboardDialog leaderboardDialog = new LeaderboardDialog(leaderboard, speed, finalScore); // Pass 'this' for the component
+        LeaderboardDialog leaderboardDialog = new LeaderboardDialog(leaderboard, speed, finalScore);
         leaderboardDialog.setVisible(true);
     }
 

@@ -13,8 +13,9 @@ public class TrexFactory extends SpiritFactory {
 
     @Override
     public Spirit createSpirit(int x, int y, int speed) {
-        Trex newTrex = prototype.clone(); // klonowanie prototypu
+        Trex newTrex = prototype.clone(); // cloning the prototype
         newTrex.setX(x);
+        newTrex.setY(y);
         newTrex.setSpeed(speed);
         return newTrex;
     }

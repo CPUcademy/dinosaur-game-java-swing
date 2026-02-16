@@ -20,13 +20,10 @@ public class Trex extends Spirit {
         dy = rand.nextBoolean() ? speed : -speed;
     }
 
-    // Metoda klonująca do tworzenia nowej instancji - Prototype
+    // A cloning method used to create a new object - Prototype
     @Override
     public Trex clone() {
-        Trex clonedTrex = new Trex(getX(), getY(), getSpeed());
-        clonedTrex.dx = this.dx;
-        clonedTrex.dy = this.dy;
-        return clonedTrex;
+        return new Trex(getX(), getY(), getSpeed());
     }
 
     public void move() {

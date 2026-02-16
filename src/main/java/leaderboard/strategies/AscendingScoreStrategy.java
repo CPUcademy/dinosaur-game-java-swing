@@ -5,7 +5,7 @@ import leaderboard.ScoreEntry;
 
 import java.util.Comparator;
 
-// Przykładowa strategia
+// An example Strategy
 @SuppressWarnings("unused")
 public class AscendingScoreStrategy implements ScoreStrategy {
     @Override

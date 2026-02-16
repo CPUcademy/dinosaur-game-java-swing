@@ -9,7 +9,7 @@ import java.awt.*;
 
 public class GlobalFunctions {
     public static Image backgroundImage;
-    private GlobalFunctions() {} // zablokowanie tworzenia instancji
+    private GlobalFunctions() {} // blocking the creation of an instance
 
     public static void setFrameSettings(JFrame frame, JPanel panel, String size) {
         backgroundImage = new ImageIcon("src/main/resources/forest.jpg").getImage();
