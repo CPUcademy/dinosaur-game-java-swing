@@ -1,8 +1,9 @@
 package leaderboard.strategies;
 
-import leaderboard.Leaderboard;
+import leaderboard.ScoreEntry;
+
+import java.util.Comparator;
 
 public interface ScoreStrategy {
-    void addScore(Leaderboard leaderboard, String name, int score, int speed);
-    void displayScores(Leaderboard leaderboard);
+    Comparator<ScoreEntry> comparator();
 }

@@ -38,7 +38,7 @@ public class GamePanel extends JPanel {
         this.leaderboard = leaderboard;
 
         Trex prototypeTrex = new Trex(); // inicjalizacja prototypu
-        SpiritFactory factory = new TrexFactory(prototypeTrex); // inicjalizacja fabryki
+        SpiritFactory<Trex> factory = new TrexFactory(prototypeTrex); // inicjalizacja fabryki
 
         setPreferredSize(new Dimension(Constants.GAME_WINDOW_WIDTH, Constants.GAME_WINDOW_HEIGHT));
         setFocusable(true);
@@ -59,14 +59,14 @@ public class GamePanel extends JPanel {
         spawnTimer.start();
     }
 
-    private void spawnTrex(SpiritFactory factory) {
+    private void spawnTrex(SpiritFactory<Trex> factory) {
         int x, y;
         do {
             x = rand.nextInt(Constants.GAME_WINDOW_WIDTH - Constants.GAME_WINDOW_MARGIN_WIDTH);
             y = rand.nextInt(Constants.GAME_WINDOW_HEIGHT - Constants.GAME_WINDOW_MARGIN_HEIGHT);
         } while (Math.abs(x - dino.getX()) < 50 && Math.abs(y - dino.getY()) < 50);
 
-        Trex newTrex = (Trex) factory.createSpirit(x, y, speed); // using createSpirit() - a method from the factory that clones the Trex prototype
+        Trex newTrex = factory.createSpirit(x, y, speed); // using createSpirit() - a method from the factory that clones the Trex prototype
         trexes.add(newTrex);
         score++;
     }

@@ -12,8 +12,6 @@ public class Dinosaur extends Spirit {
         this.image = new ImageIcon(path);
     }
 
-    @Override
-    public Spirit clone() { return null; }
     public void moveUp() { setY(getY() - getSpeed()); }
     public void moveDown() { setY(getY() + getSpeed()); }
     public void moveLeft() { setX(getX() - getSpeed()); }

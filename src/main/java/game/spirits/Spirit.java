@@ -32,7 +32,6 @@ public abstract class Spirit {
     }
 
     abstract void setupImage(String path);
-    public abstract Spirit clone();
     public int getX() { return x; }
     public int getY() { return y; }
     public int getSpeed() { return speed; }

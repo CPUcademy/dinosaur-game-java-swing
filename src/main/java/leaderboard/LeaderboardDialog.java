@@ -57,11 +57,11 @@ public class LeaderboardDialog extends JDialog {
         submitScoreButton.addActionListener(e -> {
             String playerName = nameField.getText();
             if (!playerName.trim().isEmpty()) {
-                this.leaderboard.scoreStrategy.addScore(this.leaderboard, playerName, finalScore, speed);
+                this.leaderboard.addScore(playerName, finalScore, speed);
                 updateLeaderboardArea();
                 nameField.setText("");
                 submitScoreButton.setEnabled(false);
-                Files.saveScores(fileName);
+                Files.saveScores(this.leaderboard, fileName);
             } else
                 JOptionPane.showMessageDialog(this, Strings.ENTER_A_NICKNAME, Strings.WARNING, JOptionPane.WARNING_MESSAGE);
         });

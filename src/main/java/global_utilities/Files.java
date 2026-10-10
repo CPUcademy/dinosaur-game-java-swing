@@ -5,12 +5,10 @@ import leaderboard.ScoreEntry;
 
 import java.io.*;
 
-import static leaderboard.Leaderboard.scores;
-
 public class Files {
-    public static void saveScores(String filename) {
+    public static void saveScores(Leaderboard leaderboard, String filename) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filename))) {
-            for (ScoreEntry entry : scores) {
+            for (ScoreEntry entry : leaderboard.getScores()) {
                 writer.write(entry.name() + "," + entry.score() + "," + entry.speed());
                 writer.newLine();
             }

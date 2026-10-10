@@ -1,10 +1,9 @@
 package game.spirits.factories;
 
-import game.spirits.Spirit;
 import game.spirits.Trex;
 
 // Prototype Factory
-public class TrexFactory extends SpiritFactory {
+public class TrexFactory implements SpiritFactory<Trex> {
     private final Trex prototype;
 
     public TrexFactory(Trex prototype) {
@@ -12,10 +11,11 @@ public class TrexFactory extends SpiritFactory {
     }
 
     @Override
-    public Spirit createSpirit(int x, int y, int speed) {
+    public Trex createSpirit(int x, int y, int speed) {
         Trex newTrex = prototype.clone(); // cloning the prototype
         newTrex.setX(x);
         newTrex.setY(y);
+        newTrex.randomizeDirection();
         newTrex.setSpeed(speed);
         return newTrex;
     }
